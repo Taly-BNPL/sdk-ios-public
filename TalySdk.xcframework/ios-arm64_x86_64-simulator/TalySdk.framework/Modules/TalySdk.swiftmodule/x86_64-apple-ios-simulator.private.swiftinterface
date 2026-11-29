@@ -415,7 +415,7 @@ extension TalySdk::MXPanelViewModel {
   public func createOrderFailure(requestData: TalySdk::OrderRequest, errorCode: Swift::String, errorResponse: TalySdk::OtherErrorResponse)
   public func webviewOrderStatus(requestData: TalySdk::OrderRequest, createOrderResponse: TalySdk::CreateOrderResponse, status: Swift::String)
   public func orderDetailsServiceCalled(merchantOrderId: Swift::String, talyOrderId: Swift::String)
-  public func orderDetailsSucess(orderDetail: TalySdk::OrderDetails, customerEmail: Swift::String?, requestData: TalySdk::OrderRequest)
+  public func orderDetailsSucess(orderDetail: TalySdk::OrderDetails, customerEmail _: Swift::String?, requestData _: TalySdk::OrderRequest)
   public func orderDetailsFailure(requestData: TalySdk::OrderRequest, talyOrderId: Swift::String?, statusCode: Swift::String?, errorMessage: Swift::String?, errorResponse: TalySdk::OtherErrorResponse)
   public func orderSuccessCallback(callbackData: TalySdk::OrderDetails, marchantOrderId: Swift::String)
   public func orderFailureCallback(orderDetails: TalySdk::OrderDetails, marchantOrderId: Swift::String)

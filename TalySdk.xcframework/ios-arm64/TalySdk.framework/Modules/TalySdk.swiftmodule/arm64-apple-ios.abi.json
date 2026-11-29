@@ -28622,6 +28622,13 @@
       "value": "false"
     },
     {
+      "filePath": "\/Users\/mohamedelmakkawy\/Desktop\/workspace\/taly\/sdk-ios\/TalySdk\/TalySdk\/io.talyModels\/MXPanelViewModel.swift",
+      "kind": "Dictionary",
+      "offset": 9429,
+      "length": 3,
+      "value": "[]"
+    },
+    {
       "filePath": "\/Users\/mohamedelmakkawy\/Desktop\/workspace\/taly\/sdk-ios\/TalySdk\/TalySdk\/Libraries\/Mixpanel\/AutomaticProperties.swift",
       "kind": "StringLiteral",
       "offset": 352,
