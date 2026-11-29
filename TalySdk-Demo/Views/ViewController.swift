@@ -291,7 +291,6 @@ extension ViewController: UITextFieldDelegate {
 
 extension ViewController: PlaceOrderDelegate {
     func didFinishPlaceOrderWithSuccess(successOrderDetails: OrderDetails) {
-        debugPrint(successOrderDetails)
         let data = SuccessFailureDetail(headerTitle: "Success",                              orderId: Int(successOrderDetails.merchantOrderId),
                                         Amount: Int(successOrderDetails.totalAmount ?? 0.000),
                                         date: successOrderDetails.orderDate,
@@ -307,7 +306,6 @@ extension ViewController: PlaceOrderDelegate {
     }
     
     func didFinishPlaceOrderWithFailure(failureOrderDetail: OrderDetails) {
-        debugPrint(failureOrderDetail)
         let data = SuccessFailureDetail(headerTitle: "Failure",                              orderId: Int(failureOrderDetail.merchantOrderId),
                                         Amount:
                                             Int(failureOrderDetail.totalAmount ?? 0.000),
