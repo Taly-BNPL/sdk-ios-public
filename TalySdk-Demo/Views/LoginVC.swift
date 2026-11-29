@@ -33,7 +33,7 @@ class LoginVC: UIViewController {
         super.viewDidLoad()
         
         self.navigationController?.isNavigationBarHidden = true
-        User.deleteLegacyUserDefaultsSecrets()
+        User.deleteStoredCredentials()
 
         showPasswordButton.contentMode = .scaleAspectFit
         showPasswordButton.setImage(UIImage(systemName: "eye"), for: .normal)
@@ -44,8 +44,6 @@ class LoginVC: UIViewController {
         
         styleField(mailTextField, placeholder: "Merchant Key", isSecure: false)
         styleField(passwordTextField, placeholder: "Merchant Secret", isSecure: true)
-        mailTextField.text = User.merchantKey
-        passwordTextField.text = User.merchantSecret
         mailTextField.keyboardType = .default
         mailTextField.tag = 0
         passwordTextField.tag = 1
@@ -68,8 +66,6 @@ class LoginVC: UIViewController {
 
         styleField(clientIdTextField, placeholder: "Client ID", isSecure: false)
         styleField(clientSecretTextField, placeholder: "Client Secret", isSecure: true)
-        clientIdTextField.text = User.clientId
-        clientSecretTextField.text = User.clientSecret
         clientIdTextField.tag = 2
         clientSecretTextField.tag = 3
 
@@ -115,6 +111,12 @@ class LoginVC: UIViewController {
         field.isHidden = false
         field.autocapitalizationType = .none
         field.autocorrectionType = .no
+        field.spellCheckingType = .no
+        field.smartDashesType = .no
+        field.smartQuotesType = .no
+        field.smartInsertDeleteType = .no
+        // Keeps iOS from treating these as a login and offering to save them.
+        field.textContentType = UITextContentType(rawValue: "")
         field.layer.cornerRadius = 5
         field.clipsToBounds = true
         field.layer.borderWidth = 1.0
@@ -158,11 +160,6 @@ class LoginVC: UIViewController {
             return
         }
 
-        User.merchantKey = merchantKey
-        User.merchantSecret = merchantSecret
-        User.clientId = clientId
-        User.clientSecret = clientSecret
-
         if let viewController = storyboard?.instantiateViewController(identifier: "ViewController") as? ViewController {
             viewController.userData = UserData(
                 merchantKey: merchantKey,
@@ -171,6 +168,10 @@ class LoginVC: UIViewController {
                 clientSecret: clientSecret,
                 environment: self.environment
             )
+            mailTextField.text = nil
+            passwordTextField.text = nil
+            clientIdTextField.text = nil
+            clientSecretTextField.text = nil
             self.navigationController?.pushViewController(viewController, animated: true)
         }
     }
