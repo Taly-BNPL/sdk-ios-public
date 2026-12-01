@@ -10,59 +10,36 @@ import Security
 
 class User {
     private static let userDefaults = UserDefaults.standard
-    private static let legacyPasswordKey = "password"
 
-    static var userName: String {
-        get {
-            return userDefaults.string(forKey: "userName") ?? ""
-        }
-        set {
-            userDefaults.set(newValue, forKey: "userName")
-        }
-    }
+    /// The example screen does not keep what the user types. This removes
+    /// copies left by older demo builds in UserDefaults and the Keychain.
+    static func deleteStoredCredentials() {
+        userDefaults.removeObject(forKey: "password")
+        userDefaults.removeObject(forKey: "userName")
+        userDefaults.removeObject(forKey: "clientId")
+        userDefaults.removeObject(forKey: "clientSecret")
+        userDefaults.removeObject(forKey: "merchantKey")
+        userDefaults.removeObject(forKey: "merchantSecret")
 
-    static var password: String {
-        get {
-            if let storedPassword = KeychainPassword.read() {
-                deleteLegacyPassword()
-                return storedPassword
-            }
-
-            let legacyPassword = userDefaults.string(forKey: legacyPasswordKey) ?? ""
-            if legacyPassword.isEmpty {
-                return ""
-            }
-
-            if KeychainPassword.save(legacyPassword) {
-                deleteLegacyPassword()
-            }
-            return legacyPassword
-        }
-        set {
-            deleteLegacyPassword()
-            if newValue.isEmpty {
-                KeychainPassword.delete()
-            } else {
-                KeychainPassword.save(newValue)
-            }
+        for account in [
+            "checkoutAccessToken",
+            "merchantPassword",
+            "password",
+            "userName",
+            "merchantKey",
+            "merchantSecret",
+            "clientId",
+            "clientSecret"
+        ] {
+            KeychainSecret.delete(account: account)
         }
     }
-
-    /// Removes a password written by older builds. UserDefaults stores this value in plaintext.
-    private static func deleteLegacyPassword() {
-        guard userDefaults.object(forKey: legacyPasswordKey) != nil else {
-            return
-        }
-        userDefaults.removeObject(forKey: legacyPasswordKey)
-    }
-
 }
 
-private enum KeychainPassword {
+private enum KeychainSecret {
     private static let service = "com.Taly.sdkTest"
-    private static let account = "merchantPassword"
 
-    private static var query: [String: Any] {
+    private static func query(account: String) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -70,43 +47,7 @@ private enum KeychainPassword {
         ]
     }
 
-    static func read() -> String? {
-        var readQuery = query
-        readQuery[kSecReturnData as String] = true
-        readQuery[kSecMatchLimit as String] = kSecMatchLimitOne
-
-        var item: CFTypeRef?
-        let status = SecItemCopyMatching(readQuery as CFDictionary, &item)
-        guard status == errSecSuccess, let data = item as? Data else {
-            return nil
-        }
-        return String(data: data, encoding: .utf8)
-    }
-
-    @discardableResult
-    static func save(_ password: String) -> Bool {
-        let data = Data(password.utf8)
-        let attributes: [String: Any] = [
-            kSecValueData as String: data,
-            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
-        ]
-
-        let updateStatus = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
-        if updateStatus == errSecSuccess {
-            return true
-        }
-        guard updateStatus == errSecItemNotFound else {
-            return false
-        }
-
-        var addQuery = query
-        for (key, value) in attributes {
-            addQuery[key] = value
-        }
-        return SecItemAdd(addQuery as CFDictionary, nil) == errSecSuccess
-    }
-
-    static func delete() {
-        SecItemDelete(query as CFDictionary)
+    static func delete(account: String) {
+        SecItemDelete(query(account: account) as CFDictionary)
     }
 }

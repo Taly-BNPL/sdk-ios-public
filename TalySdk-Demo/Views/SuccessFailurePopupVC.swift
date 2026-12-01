@@ -40,7 +40,6 @@ class SuccessFailurePopupVC: UIViewController {
                 do {
                     let jsonData = try encoder.encode(orderDetail)
                     if let jsonString = String(data: jsonData, encoding: .utf8) {
-                        debugPrint(jsonString)
                         // self.orderIdLabel.text = jsonString.replacingOccurrences(of: ",", with: ",\n")
                         self.jsonValueTextView.text = jsonString.replacingOccurrences(of: ",", with: ",\n")
                     }
