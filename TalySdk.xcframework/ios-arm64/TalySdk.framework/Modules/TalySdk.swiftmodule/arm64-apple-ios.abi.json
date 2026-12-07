@@ -29254,14 +29254,14 @@
     {
       "filePath": "\/Users\/mohamedelmakkawy\/Desktop\/workspace\/taly\/sdk-ios\/TalySdk\/TalySdk\/PaymentOptionFeature\/KMIDDeepLinkHandler.swift",
       "kind": "StringLiteral",
-      "offset": 686,
+      "offset": 385,
       "length": 9,
       "value": "\"pacimid\""
     },
     {
       "filePath": "\/Users\/mohamedelmakkawy\/Desktop\/workspace\/taly\/sdk-ios\/TalySdk\/TalySdk\/PaymentOptionFeature\/KMIDDeepLinkHandler.swift",
       "kind": "StringLiteral",
-      "offset": 737,
+      "offset": 436,
       "length": 41,
       "value": "\"https:\/\/apps.apple.com\/app\/id1449712307\""
     },
