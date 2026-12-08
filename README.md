@@ -190,3 +190,7 @@ public protocol BannerViewDelegate: AnyObject {
 }
 
 Integrate these delegate methods to effortlessly interact with the Banner view
+
+## KMID
+
+Host apps do not need to add `pacimid` to `LSApplicationQueriesSchemes`. The SDK opens the KMID deep link directly, and opens the App Store listing only if that fails.
