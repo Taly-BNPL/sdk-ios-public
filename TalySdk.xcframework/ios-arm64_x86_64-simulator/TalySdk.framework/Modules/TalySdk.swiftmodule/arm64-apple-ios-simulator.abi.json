@@ -29247,21 +29247,21 @@
     {
       "filePath": "\/Users\/mohamedelmakkawy\/Desktop\/workspace\/taly\/sdk-ios\/TalySdk\/TalySdk\/PaymentOptionFeature\/PlaceOrderView.swift",
       "kind": "Array",
-      "offset": 27161,
+      "offset": 26838,
       "length": 26,
       "value": "[\"taly.io\", \"dev-taly.io\"]"
     },
     {
       "filePath": "\/Users\/mohamedelmakkawy\/Desktop\/workspace\/taly\/sdk-ios\/TalySdk\/TalySdk\/PaymentOptionFeature\/KMIDDeepLinkHandler.swift",
       "kind": "StringLiteral",
-      "offset": 686,
+      "offset": 385,
       "length": 9,
       "value": "\"pacimid\""
     },
     {
       "filePath": "\/Users\/mohamedelmakkawy\/Desktop\/workspace\/taly\/sdk-ios\/TalySdk\/TalySdk\/PaymentOptionFeature\/KMIDDeepLinkHandler.swift",
       "kind": "StringLiteral",
-      "offset": 737,
+      "offset": 436,
       "length": 41,
       "value": "\"https:\/\/apps.apple.com\/app\/id1449712307\""
     },
@@ -29427,21 +29427,21 @@
       "value": "false"
     },
     {
-      "filePath": "\/Users\/mohamedelmakkawy\/Library\/Developer\/Xcode\/DerivedData\/TalySdk-fmjujggghnsjulduiggsqpwpepuy\/Build\/Intermediates.noindex\/ArchiveIntermediates\/TalySdk\/IntermediateBuildFilesPath\/TalySdk.build\/Release-iphonesimulator\/TalySdk.build\/DerivedSources\/GeneratedAssetSymbols.swift",
+      "filePath": "\/Users\/mohamedelmakkawy\/taly-sdk-ci\/work\/release\/DerivedData\/Build\/Intermediates.noindex\/ArchiveIntermediates\/TalySdk\/IntermediateBuildFilesPath\/TalySdk.build\/Release-iphonesimulator\/TalySdk.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
       "offset": 721,
       "length": 6,
       "value": "\"info\""
     },
     {
-      "filePath": "\/Users\/mohamedelmakkawy\/Library\/Developer\/Xcode\/DerivedData\/TalySdk-fmjujggghnsjulduiggsqpwpepuy\/Build\/Intermediates.noindex\/ArchiveIntermediates\/TalySdk\/IntermediateBuildFilesPath\/TalySdk.build\/Release-iphonesimulator\/TalySdk.build\/DerivedSources\/GeneratedAssetSymbols.swift",
+      "filePath": "\/Users\/mohamedelmakkawy\/taly-sdk-ci\/work\/release\/DerivedData\/Build\/Intermediates.noindex\/ArchiveIntermediates\/TalySdk\/IntermediateBuildFilesPath\/TalySdk.build\/Release-iphonesimulator\/TalySdk.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
       "offset": 853,
       "length": 10,
       "value": "\"talyLogo\""
     },
     {
-      "filePath": "\/Users\/mohamedelmakkawy\/Library\/Developer\/Xcode\/DerivedData\/TalySdk-fmjujggghnsjulduiggsqpwpepuy\/Build\/Intermediates.noindex\/ArchiveIntermediates\/TalySdk\/IntermediateBuildFilesPath\/TalySdk.build\/Release-iphonesimulator\/TalySdk.build\/DerivedSources\/GeneratedAssetSymbols.swift",
+      "filePath": "\/Users\/mohamedelmakkawy\/taly-sdk-ci\/work\/release\/DerivedData\/Build\/Intermediates.noindex\/ArchiveIntermediates\/TalySdk\/IntermediateBuildFilesPath\/TalySdk.build\/Release-iphonesimulator\/TalySdk.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
       "offset": 996,
       "length": 16,
